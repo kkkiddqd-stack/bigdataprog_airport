@@ -1,0 +1,109 @@
+{
+ "generated_at": "2026-11-28T20:13:19.531572+09:00",
+ "timezone": "Asia/Seoul",
+ "sources": [
+  {
+   "name": "flights",
+   "provider": "인천국제공항공사",
+   "dataset": "인천국제공항공사_항공기 운항 현황 상세 조회",
+   "url": "https://www.data.go.kr/data/15140153/openapi.do",
+   "endpoint": "https://apis.data.go.kr/B551177/statusOfAllFltDeOdp/{getFltArrivalsDeOdp|getFltDeparturesDeOdp}",
+   "params": {
+    "searchdtCode": "S (예정시간 기준)",
+    "searchFrom": "0000",
+    "searchTo": "2400",
+    "passengerOrCargo": "P (여객)",
+    "numOfRows": 1000
+   },
+   "reference_time": "searchDate = 운항 예정일 (KST)",
+   "note": "조회일 기준 D-3~D+6만 제공 → 누적 수집"
+  },
+  {
+   "name": "weather_asos",
+   "provider": "기상청",
+   "dataset": "기상청_지상(종관, ASOS) 시간자료 조회서비스",
+   "url": "https://www.data.go.kr/data/15057210/openapi.do",
+   "endpoint": "https://apis.data.go.kr/1360000/AsosHourlyInfoService/getWthrDataList",
+   "params": {
+    "dataCd": "ASOS",
+    "dateCd": "HR",
+    "stnIds": "112 (인천)"
+   },
+   "reference_time": "tm = 관측 시각 (KST, 매 정시)",
+   "note": "전날까지 과거 자료 조회 가능 → 누락 시 재수집 가능"
+  }
+ ],
+ "flights": {
+  "runs": 6,
+  "ok": 6,
+  "first_collected_at": "2026-11-28T20:12:21.889744+09:00",
+  "last_collected_at": "2026-11-28T20:12:28.578672+09:00",
+  "flight_date_range": [
+   "20261126",
+   "20261128"
+  ],
+  "final_dates": [
+   "20261126",
+   "20261127"
+  ],
+  "missing_final_dates": [],
+  "hourly_snapshot_hours": 1,
+  "missing_hourly_snapshots": [],
+  "by_search_date": {
+   "20261126": {
+    "arrival": {
+     "snapshots_ok": 1,
+     "last_collected_at": "2026-11-28T20:12:28.578672+09:00",
+     "last_total_count": 1162,
+     "last_n_items": 1162
+    },
+    "departure": {
+     "snapshots_ok": 1,
+     "last_collected_at": "2026-11-28T20:12:28.578672+09:00",
+     "last_total_count": 1168,
+     "last_n_items": 1168
+    }
+   },
+   "20261127": {
+    "arrival": {
+     "snapshots_ok": 1,
+     "last_collected_at": "2026-11-28T20:12:28.578672+09:00",
+     "last_total_count": 1164,
+     "last_n_items": 1164
+    },
+    "departure": {
+     "snapshots_ok": 1,
+     "last_collected_at": "2026-11-28T20:12:28.578672+09:00",
+     "last_total_count": 1182,
+     "last_n_items": 1182
+    }
+   },
+   "20261128": {
+    "arrival": {
+     "snapshots_ok": 1,
+     "last_collected_at": "2026-11-28T20:12:21.889744+09:00",
+     "last_total_count": 1168,
+     "last_n_items": 1168
+    },
+    "departure": {
+     "snapshots_ok": 1,
+     "last_collected_at": "2026-11-28T20:12:21.889744+09:00",
+     "last_total_count": 1195,
+     "last_n_items": 1195
+    }
+   }
+  },
+  "errors": []
+ },
+ "weather_asos": {
+  "runs": 1,
+  "date_range": [
+   "20261127",
+   "20261127"
+  ],
+  "dates_ok": 1,
+  "missing_dates": [],
+  "dates_not_24_hours": [],
+  "errors": []
+ }
+}
