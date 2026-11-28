@@ -1,0 +1,54 @@
+# [AI 작성] 생성형 AI(Claude)로 작성한 수집 자동 실행 설정 — 가이드라인상 AI 허용 범위
+name: collect
+
+on:
+  schedule:
+    # GitHub cron은 UTC 기준. KST = UTC+9
+    - cron: "7 * * * *"     # 매시 7분: 오늘 운항 스냅샷
+    - cron: "23 21 * * *"   # 매일 06:23 KST: 어제·그제 확정본 + 어제 날씨
+  workflow_dispatch:         # Actions 탭에서 수동 실행 가능
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - name: hourly snapshot
+        if: github.event.schedule == '7 * * * *' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: python -m collect.flights --mode hourly
+
+      - name: daily final + weather
+        if: github.event.schedule == '23 21 * * *' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |
+          python -m collect.flights --mode daily
+          python -m collect.weather_asos
+          python -m collect.summary
+
+      - name: commit data
+        run: |
+          git config user.name "collector-bot"
+          git config user.email "collector-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "data: $(date +'%Y-%m-%d %H:%M') KST"
+          git pull --rebase
+          git push
