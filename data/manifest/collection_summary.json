@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T20:13:19.531572+09:00",
+ "generated_at": "2026-11-28T20:21:43.008841+09:00",
  "timezone": "Asia/Seoul",
  "sources": [
   {
@@ -34,15 +34,16 @@
   }
  ],
  "flights": {
-  "runs": 6,
-  "ok": 6,
+  "runs": 8,
+  "ok": 8,
   "first_collected_at": "2026-11-28T20:12:21.889744+09:00",
-  "last_collected_at": "2026-11-28T20:12:28.578672+09:00",
+  "last_collected_at": "2026-11-28T20:18:56.094600+09:00",
   "flight_date_range": [
-   "20261126",
+   "20261125",
    "20261128"
   ],
   "final_dates": [
+   "20261125",
    "20261126",
    "20261127"
   ],
@@ -50,6 +51,20 @@
   "hourly_snapshot_hours": 1,
   "missing_hourly_snapshots": [],
   "by_search_date": {
+   "20261125": {
+    "arrival": {
+     "snapshots_ok": 1,
+     "last_collected_at": "2026-11-28T20:18:56.094600+09:00",
+     "last_total_count": 1147,
+     "last_n_items": 1147
+    },
+    "departure": {
+     "snapshots_ok": 1,
+     "last_collected_at": "2026-11-28T20:18:56.094600+09:00",
+     "last_total_count": 1161,
+     "last_n_items": 1161
+    }
+   },
    "20261126": {
     "arrival": {
      "snapshots_ok": 1,
@@ -96,12 +111,12 @@
   "errors": []
  },
  "weather_asos": {
-  "runs": 1,
+  "runs": 4,
   "date_range": [
-   "20261127",
+   "20261125",
    "20261127"
   ],
-  "dates_ok": 1,
+  "dates_ok": 3,
   "missing_dates": [],
   "dates_not_24_hours": [],
   "errors": []
