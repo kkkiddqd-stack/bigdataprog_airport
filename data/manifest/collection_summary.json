@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T19:44:16.928007+09:00",
+ "generated_at": "2026-12-05T12:00:21.096547+09:00",
  "timezone": "Asia/Seoul",
  "sources": [
   {
@@ -34,13 +34,13 @@
   }
  ],
  "flights": {
-  "runs": 54,
-  "ok": 54,
+  "runs": 62,
+  "ok": 62,
   "first_collected_at": "2026-11-28T20:12:21.889744+09:00",
-  "last_collected_at": "2026-12-04T19:44:04.102174+09:00",
+  "last_collected_at": "2026-12-05T11:57:56.760053+09:00",
   "flight_date_range": [
    "20261125",
-   "20261204"
+   "20261205"
   ],
   "final_dates": [
    "20261125",
@@ -51,10 +51,11 @@
    "20261130",
    "20261201",
    "20261202",
-   "20261203"
+   "20261203",
+   "20261204"
   ],
   "missing_final_dates": [],
-  "hourly_snapshot_hours": 12,
+  "hourly_snapshot_hours": 14,
   "missing_hourly_snapshots": [
    "2026-11-28T21",
    "2026-11-28T22",
@@ -184,7 +185,21 @@
    "2026-12-04T12",
    "2026-12-04T13",
    "2026-12-04T14",
-   "2026-12-04T15"
+   "2026-12-04T15",
+   "2026-12-04T17",
+   "2026-12-04T18",
+   "2026-12-04T19",
+   "2026-12-04T20",
+   "2026-12-04T21",
+   "2026-12-04T22",
+   "2026-12-04T23",
+   "2026-12-05T00",
+   "2026-12-05T02",
+   "2026-12-05T03",
+   "2026-12-05T04",
+   "2026-12-05T05",
+   "2026-12-05T06",
+   "2026-12-05T07"
   ],
   "by_search_date": {
    "20261125": {
@@ -301,42 +316,56 @@
    },
    "20261203": {
     "arrival": {
-     "snapshots_ok": 3,
-     "last_collected_at": "2026-12-04T19:44:04.102174+09:00",
+     "snapshots_ok": 4,
+     "last_collected_at": "2026-12-05T11:57:56.760053+09:00",
      "last_total_count": 1176,
      "last_n_items": 1176
     },
     "departure": {
-     "snapshots_ok": 3,
-     "last_collected_at": "2026-12-04T19:44:04.102174+09:00",
+     "snapshots_ok": 4,
+     "last_collected_at": "2026-12-05T11:57:56.760053+09:00",
      "last_total_count": 1183,
      "last_n_items": 1183
     }
    },
    "20261204": {
     "arrival": {
-     "snapshots_ok": 1,
-     "last_collected_at": "2026-12-04T16:51:09.362626+09:00",
-     "last_total_count": 1185,
-     "last_n_items": 1185
+     "snapshots_ok": 2,
+     "last_collected_at": "2026-12-05T11:57:56.760053+09:00",
+     "last_total_count": 1186,
+     "last_n_items": 1186
     },
     "departure": {
-     "snapshots_ok": 1,
-     "last_collected_at": "2026-12-04T16:51:09.362626+09:00",
-     "last_total_count": 1202,
-     "last_n_items": 1202
+     "snapshots_ok": 2,
+     "last_collected_at": "2026-12-05T11:57:56.760053+09:00",
+     "last_total_count": 1195,
+     "last_n_items": 1195
+    }
+   },
+   "20261205": {
+    "arrival": {
+     "snapshots_ok": 2,
+     "last_collected_at": "2026-12-05T08:51:47.893676+09:00",
+     "last_total_count": 1184,
+     "last_n_items": 1184
+    },
+    "departure": {
+     "snapshots_ok": 2,
+     "last_collected_at": "2026-12-05T08:51:47.893676+09:00",
+     "last_total_count": 1216,
+     "last_n_items": 1216
     }
    }
   },
   "errors": []
  },
  "weather_asos": {
-  "runs": 10,
+  "runs": 11,
   "date_range": [
    "20261125",
-   "20261203"
+   "20261204"
   ],
-  "dates_ok": 8,
+  "dates_ok": 9,
   "missing_dates": [
    "20261201"
   ],
