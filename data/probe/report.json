@@ -1,0 +1,153 @@
+{
+ "arrival": {
+  "totalCount": 1168,
+  "returned": 1000,
+  "fields": [
+   "aircraftRegNo",
+   "aircraftSubtype",
+   "airline",
+   "airport",
+   "airportCode",
+   "carousel",
+   "codeshare",
+   "estimatedDatetime",
+   "exitNumber",
+   "fid",
+   "flightId",
+   "fstandPosition",
+   "gateNumber",
+   "masterFlightId",
+   "passengerOrCargo",
+   "remark",
+   "scheduleDatetime",
+   "terminalId",
+   "tmp1",
+   "tmp2",
+   "typeOfFlight"
+  ],
+  "numOfRows_note": "1000 요청에 1000건만 옴 → 최대 numOfRows는 1000로 보임",
+  "categorical": {
+   "codeshare": {
+    "Slave": 540,
+    "Master": 460
+   },
+   "exitNumber": {
+    "B": 371,
+    "A": 334,
+    "E": 134,
+    "D": 77,
+    "C": 54,
+    "국내선": 30
+   },
+   "remark": {
+    "도착": 812,
+    "None": 134,
+    "지연": 40,
+    "착륙": 14
+   },
+   "terminalId": {
+    "P03": 632,
+    "P01": 221,
+    "P02": 147
+   },
+   "typeOfFlight": {
+    "I": 970,
+    "D": 30
+   }
+  }
+ },
+ "departure": {
+  "totalCount": 1195,
+  "returned": 1000,
+  "fields": [
+   "aircraftRegNo",
+   "aircraftSubtype",
+   "airline",
+   "airport",
+   "airportCode",
+   "chkinRange",
+   "codeshare",
+   "estimatedDatetime",
+   "fid",
+   "flightId",
+   "fstandPosition",
+   "gateNumber",
+   "masterFlightId",
+   "passengerOrCargo",
+   "remark",
+   "scheduleDatetime",
+   "terminalId",
+   "tmp1",
+   "tmp2",
+   "typeOfFlight"
+  ],
+  "numOfRows_note": "1000 요청에 1000건만 옴 → 최대 numOfRows는 1000로 보임",
+  "categorical": {
+   "codeshare": {
+    "Slave": 548,
+    "Master": 452
+   },
+   "remark": {
+    "출발": 796,
+    "None": 123,
+    "탑승준비": 34,
+    "지연": 22,
+    "탑승중": 12,
+    "마감예정": 8,
+    "탑승마감": 5
+   },
+   "terminalId": {
+    "P03": 628,
+    "P01": 223,
+    "P02": 149
+   },
+   "typeOfFlight": {
+    "I": 970,
+    "D": 30
+   }
+  }
+ },
+ "asos": {
+  "returned": 24,
+  "fields": [
+   "clfmAbbrCd",
+   "dc10LmcsCa",
+   "dc10Tca",
+   "dmstMtphNo",
+   "dsnw",
+   "gndSttCd",
+   "hm",
+   "hmQcflg",
+   "hr3Fhsc",
+   "icsr",
+   "lcsCh",
+   "m005Te",
+   "m01Te",
+   "m02Te",
+   "m03Te",
+   "pa",
+   "paQcflg",
+   "ps",
+   "psQcflg",
+   "pv",
+   "rn",
+   "rnQcflg",
+   "rnum",
+   "ss",
+   "ssQcflg",
+   "stnId",
+   "stnNm",
+   "ta",
+   "taQcflg",
+   "td",
+   "tm",
+   "ts",
+   "tsQcflg",
+   "vs",
+   "wd",
+   "wdQcflg",
+   "ws",
+   "wsQcflg"
+  ]
+ }
+}
