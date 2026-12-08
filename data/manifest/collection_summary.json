@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T16:53:53.068515+09:00",
+ "generated_at": "2026-12-08T16:12:17.145834+09:00",
  "timezone": "Asia/Seoul",
  "sources": [
   {
@@ -34,13 +34,13 @@
   }
  ],
  "flights": {
-  "runs": 64,
-  "ok": 63,
+  "runs": 90,
+  "ok": 85,
   "first_collected_at": "2026-11-28T20:12:21.889744+09:00",
-  "last_collected_at": "2026-12-05T16:33:00.108028+09:00",
+  "last_collected_at": "2026-12-08T16:11:38.015566+09:00",
   "flight_date_range": [
    "20261125",
-   "20261205"
+   "20261208"
   ],
   "final_dates": [
    "20261125",
@@ -52,10 +52,13 @@
    "20261201",
    "20261202",
    "20261203",
-   "20261204"
+   "20261204",
+   "20261205",
+   "20261206",
+   "20261207"
   ],
   "missing_final_dates": [],
-  "hourly_snapshot_hours": 15,
+  "hourly_snapshot_hours": 21,
   "missing_hourly_snapshots": [
    "2026-11-28T21",
    "2026-11-28T22",
@@ -207,7 +210,63 @@
    "2026-12-05T13",
    "2026-12-05T14",
    "2026-12-05T15",
-   "2026-12-05T16"
+   "2026-12-05T16",
+   "2026-12-05T17",
+   "2026-12-05T18",
+   "2026-12-05T19",
+   "2026-12-05T20",
+   "2026-12-05T21",
+   "2026-12-05T22",
+   "2026-12-05T23",
+   "2026-12-06T00",
+   "2026-12-06T01",
+   "2026-12-06T03",
+   "2026-12-06T04",
+   "2026-12-06T05",
+   "2026-12-06T06",
+   "2026-12-06T07",
+   "2026-12-06T09",
+   "2026-12-06T10",
+   "2026-12-06T11",
+   "2026-12-06T12",
+   "2026-12-06T13",
+   "2026-12-06T14",
+   "2026-12-06T15",
+   "2026-12-06T17",
+   "2026-12-06T18",
+   "2026-12-06T19",
+   "2026-12-06T20",
+   "2026-12-06T21",
+   "2026-12-06T22",
+   "2026-12-06T23",
+   "2026-12-07T00",
+   "2026-12-07T01",
+   "2026-12-07T03",
+   "2026-12-07T04",
+   "2026-12-07T05",
+   "2026-12-07T06",
+   "2026-12-07T07",
+   "2026-12-07T08",
+   "2026-12-07T09",
+   "2026-12-07T10",
+   "2026-12-07T11",
+   "2026-12-07T12",
+   "2026-12-07T13",
+   "2026-12-07T14",
+   "2026-12-07T15",
+   "2026-12-07T17",
+   "2026-12-07T18",
+   "2026-12-07T19",
+   "2026-12-07T20",
+   "2026-12-07T21",
+   "2026-12-07T22",
+   "2026-12-07T23",
+   "2026-12-08T00",
+   "2026-12-08T01",
+   "2026-12-08T02",
+   "2026-12-08T03",
+   "2026-12-08T04",
+   "2026-12-08T05"
   ],
   "by_search_date": {
    "20261125": {
@@ -338,30 +397,72 @@
    },
    "20261204": {
     "arrival": {
-     "snapshots_ok": 2,
-     "last_collected_at": "2026-12-05T11:57:56.760053+09:00",
+     "snapshots_ok": 3,
+     "last_collected_at": "2026-12-06T11:29:54.261335+09:00",
      "last_total_count": 1186,
      "last_n_items": 1186
     },
     "departure": {
-     "snapshots_ok": 2,
-     "last_collected_at": "2026-12-05T11:57:56.760053+09:00",
+     "snapshots_ok": 3,
+     "last_collected_at": "2026-12-06T11:29:54.261335+09:00",
      "last_total_count": 1195,
      "last_n_items": 1195
     }
    },
    "20261205": {
     "arrival": {
-     "snapshots_ok": 3,
-     "last_collected_at": "2026-12-05T16:33:00.108028+09:00",
-     "last_total_count": 1185,
-     "last_n_items": 1185
+     "snapshots_ok": 4,
+     "last_collected_at": "2026-12-07T11:43:57.757441+09:00",
+     "last_total_count": 1191,
+     "last_n_items": 1191
     },
     "departure": {
-     "snapshots_ok": 2,
-     "last_collected_at": "2026-12-05T08:51:47.893676+09:00",
-     "last_total_count": 1216,
-     "last_n_items": 1216
+     "snapshots_ok": 4,
+     "last_collected_at": "2026-12-07T11:43:57.757441+09:00",
+     "last_total_count": 1207,
+     "last_n_items": 1207
+    }
+   },
+   "20261206": {
+    "arrival": {
+     "snapshots_ok": 4,
+     "last_collected_at": "2026-12-08T16:11:38.015566+09:00",
+     "last_total_count": 1209,
+     "last_n_items": 1209
+    },
+    "departure": {
+     "snapshots_ok": 5,
+     "last_collected_at": "2026-12-08T16:11:38.015566+09:00",
+     "last_total_count": 1197,
+     "last_n_items": 1197
+    }
+   },
+   "20261207": {
+    "arrival": {
+     "snapshots_ok": 3,
+     "last_collected_at": "2026-12-08T16:11:38.015566+09:00",
+     "last_total_count": 1175,
+     "last_n_items": 1175
+    },
+    "departure": {
+     "snapshots_ok": 3,
+     "last_collected_at": "2026-12-08T16:11:38.015566+09:00",
+     "last_total_count": 1201,
+     "last_n_items": 1201
+    }
+   },
+   "20261208": {
+    "arrival": {
+     "snapshots_ok": 1,
+     "last_collected_at": "2026-12-08T06:47:58.785095+09:00",
+     "last_total_count": 1151,
+     "last_n_items": 1151
+    },
+    "departure": {
+     "snapshots_ok": 1,
+     "last_collected_at": "2026-12-08T06:47:58.785095+09:00",
+     "last_total_count": 1159,
+     "last_n_items": 1159
     }
    }
   },
@@ -373,18 +474,51 @@
     "search_date": "20261205",
     "status": "error",
     "error": "HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=30)"
+   },
+   {
+    "collected_at": "2026-12-06T11:29:54.261335+09:00",
+    "mode": "daily",
+    "direction": "arrival",
+    "search_date": "20261205",
+    "status": "error",
+    "error": "HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=30)"
+   },
+   {
+    "collected_at": "2026-12-07T08:17:05.014139+09:00",
+    "mode": "hourly",
+    "direction": "arrival",
+    "search_date": "20261207",
+    "status": "error",
+    "error": "HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=30)"
+   },
+   {
+    "collected_at": "2026-12-07T08:17:05.014139+09:00",
+    "mode": "hourly",
+    "direction": "departure",
+    "search_date": "20261207",
+    "status": "error",
+    "error": "HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=30)"
+   },
+   {
+    "collected_at": "2026-12-07T11:43:57.757441+09:00",
+    "mode": "daily",
+    "direction": "arrival",
+    "search_date": "20261206",
+    "status": "error",
+    "error": "HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=30)"
    }
   ]
  },
  "weather_asos": {
-  "runs": 11,
+  "runs": 14,
   "date_range": [
    "20261125",
-   "20261204"
+   "20261207"
   ],
-  "dates_ok": 9,
+  "dates_ok": 11,
   "missing_dates": [
-   "20261201"
+   "20261205",
+   "20261206"
   ],
   "dates_not_24_hours": [
    "20261202"
