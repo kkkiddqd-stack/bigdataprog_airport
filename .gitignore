@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 .venv/
+results/
+data/clean/
+data/curated/
+data/gold/
