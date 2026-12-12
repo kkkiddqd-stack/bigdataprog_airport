@@ -82,8 +82,8 @@ w_flag = (latest
     .withColumn("freezing",F.col("ta") <= 0)
     .withColumn("strong_wind",F.col("ws") >= 10)
     .withColumn("precip",F.col("rn") > 0)
-    .withColumn("bad_weather",(F.col("low_vis"))| (F.col("freezing")) | (F.col("strong_wind"))))
-
+    .withColumn("rain_p",(F.coalesce(F.col("precip"), F.lit(False))) | (F.col("rn").isNull() ))
+    .withColumn("bad_weather",(F.col("low_vis"))| (F.col("freezing")) | (F.col("strong_wind")) |(F.col("rain_p"))))
 
 flag = w_flag.agg(
     F.count("*").alias("hours"),
@@ -94,7 +94,7 @@ flag = w_flag.agg(
     F.sum(F.col("bad_weather").cast("int")).alias("bad_weather"),
 ).first()
 print(flag)
-w_flag = w_flag.select("obs_ts","ta","rn","ws","hm","vis_km","low_vis","freezing","strong_wind","precip","bad_weather")
+w_flag = w_flag.select("obs_ts","ta","rn","ws","hm","vis_km","low_vis","freezing","strong_wind","precip","rain_p","bad_weather")
 
 w_flag.write.mode("errorifexists").parquet(str(RESULT / "clean" / "weather"))
 
@@ -108,10 +108,10 @@ reloaded_minus = reloaded.exceptAll(w_flag).count()
 print("reloaded 행수:", reloaded_n, "/ clean_n:", clean_n, "/ 날짜:", days)
 POLICY = {"version": "weather_1","source": "기상청 ASOS 시간자료","key": "obs_ts",
           "dedup": "같은 시각은 coll_ts가 가장 늦은 1건","rn": "플래그 9 → NULL(결측), 빈 값 → 0, 그 외 숫자",
-          "dsnw": "삭제","vis_km": "vs/100","flags": {"low_vis": "vis_km<5", "freezing": "ta <= 0","strong_wind": "ws >= 10", "precip": "rn > 0"},"bad_weather": "low_vis or freezing or strong_wind"}
+          "dsnw": "삭제","vis_km": "vs/100","flags": {"low_vis": "vis_km<5", "freezing": "ta <= 0","strong_wind": "ws >= 10", "precip": "rn > 0"},
+          "rain_p": "rn>0 또는 rn 결측","bad_weather": "low_vis or freezing or strong_wind"}
 validation = {"one_row_per_hour": clean_n == distinct_hours,"full_days": clean_n == days * 24,                 
-              "roundtrip_rows": reloaded_n == clean_n,           
-              "roundtrip_multiset": clean_minus == 0 and reloaded_minus == 0}
+              "roundtrip_rows": reloaded_n == clean_n,"roundtrip_multiset": clean_minus == 0 and reloaded_minus == 0}
 metrics = {"run_id": RUN_ID, "raw_files": bron.count(), "exploded": sel2.count(),
            "clean_hours": clean_n, "days": days,"flag_hours": flag.asDict()}
 for name, obj in (("weather_metrics.json", metrics), ("weather_policy.json", POLICY),("weather_validation.json", validation)):

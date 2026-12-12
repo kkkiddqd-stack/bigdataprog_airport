@@ -92,7 +92,7 @@ n2 = done.count()
 q1_sum2 = q1_band.agg(F.sum("flights")).first()[0]
 print(n2 , q1_sum2)
 
-done.groupBy("bad_weather", "low_vis", "freezing", "strong_wind").count().show()
+done.groupBy("bad_weather", "low_vis", "freezing", "strong_wind","rain_p").count().show()
 
 (done.filter(F.col("bad_weather"))
      .groupBy("low_vis", "freezing")
@@ -107,7 +107,7 @@ done.groupBy("bad_weather", "low_vis", "freezing", "strong_wind").count().show()
           F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"))
      .orderBy("flight_date")
      .show())
-q3 = done.groupBy("direction", "low_vis", "freezing").agg(
+q3 = done.groupBy("direction", "rain_p", "low_vis").agg(
     F.count("*").alias("flights"),
     F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
     F.avg("delay_min").alias("avg_delay"),
@@ -115,7 +115,7 @@ q3 = done.groupBy("direction", "low_vis", "freezing").agg(
     F.max("delay_min").alias("max_delay")
 
 )
-q3_band = done.groupBy("direction", "hour_band", "low_vis").agg(
+q3_band = done.groupBy("direction", "hour_band", "rain_p").agg(
     F.count("*").alias("flights"),
     F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
     F.avg("delay_min").alias("avg_delay"),
@@ -124,8 +124,26 @@ q3_band = done.groupBy("direction", "hour_band", "low_vis").agg(
 
 )
 
-q3.orderBy("direction", "low_vis", "freezing").show()
-q3_band.orderBy("direction", "hour_band", "low_vis").show(30)
+q3.orderBy("direction", "rain_p", "low_vis").show()
+q3_band.orderBy("direction", "hour_band", "rain_p").show(30)
+q4 = done.filter(F.col("flight_date") != "2026-12-05").groupBy("direction", "low_vis", "freezing").agg(
+    F.count("*").alias("flights"),
+    F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
+    F.avg("delay_min").alias("avg_delay"),
+    F.percentile_approx("delay_min", 0.5).alias("median_delay"),
+    F.max("delay_min").alias("max_delay"))
+q4.orderBy("direction", "low_vis", "freezing").show()
+
+precip = done.groupBy("direction", "precip").agg(
+    F.count("*").alias("flights"),
+    F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
+    F.avg("delay_min").alias("avg_delay"),
+    F.percentile_approx("delay_min", 0.5).alias("median_delay"),
+    F.max("delay_min").alias("max_delay"))
+precip.orderBy("direction", "precip").show()
+done.filter(F.col("precip")).agg(F.countDistinct("flight_date").alias("days"),
+                                 F.countDistinct("w_hour").alias("hours")).show()
+done.filter(F.col("precip").isNull()).groupBy("flight_date").count().orderBy("flight_date").show()
 GOLD = ROOT / "data" / "gold"
 tables = {"summary": summary, "q1_hour": q1_hour, "q1_band": q1_band,
           "q2_prop": q2_prop, "q2_turn": q2_turn, "q3": q3, "q3_band": q3_band}

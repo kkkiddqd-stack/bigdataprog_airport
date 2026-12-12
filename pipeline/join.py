@@ -7,11 +7,10 @@ from pyspark.sql import SparkSession, functions as F, types as T
 from pyspark import StorageLevel
 
 ROOT = Path(__file__).resolve().parent.parent
-assert (ROOT / "data/raw/weather_asos").exists()
-INPUT_PATH = (ROOT / "data" / "raw" / "weather_asos" / "*" / "*.json.gz")
 RUN_ID = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
 RESULT = ROOT / "results" / RUN_ID
 RESULT.mkdir(parents=True, exist_ok=False)
+START_DATE, END_DATE = "2026-11-25", "2026-12-07"
  
 spark = (SparkSession.builder.master("local[2]")
     .appName("join")
@@ -29,7 +28,7 @@ def latest_result(sub):
 FLIGHTS_RUN = latest_result("clean/flights")
 WEATHER_RUN = latest_result("clean/weather")
 print(FLIGHTS_RUN.name, WEATHER_RUN.name)
-flights = spark.read.parquet(str(FLIGHTS_RUN / "clean" / "flights"))
+flights = (spark.read.parquet(str(FLIGHTS_RUN / "clean" / "flights")).filter(F.col("flight_date").between(START_DATE, END_DATE)))
 weather = spark.read.parquet(str(WEATHER_RUN / "clean" / "weather"))
 
 flights = flights.withColumn("w_hour", F.date_trunc("hour", "sche_ts"))
@@ -78,14 +77,11 @@ validation = {
 }
 
 POLICY = {"version": "join_1","weather_key": "obs_ts", "join": "flight left join weather)",
-          "pre_join_check": {"no_match": 0, "null": 0, "dup": 0},"turnaround": "같은 기체에서 직전 편이 도착, 직전 도착 결항 제외",
-          "turnaround_null_aircraft": "aircraftRegNo NULL 제외"}
+          "pre_join_check": {"no_match":no_match, "null":null, "dup":dup},"turnaround": "같은 기체에서 직전 편이 도착, 직전 도착 결항 제외",
+          "turnaround_null_aircraft": "aircraftRegNo NULL 제외","period": "2026-11-25 ~ 2026-12-07"}
 metrics = {"run_id": RUN_ID, "flight": f_count, "join_count": join_count, "weather_matched": match_count,
            "departures": dep, "pair": pair,"pair_rate": round(pair / dep, 4)}
 for name, obj in (("join_metrics.json", metrics), ("join_policy.json", POLICY),("join_validation.json", validation)):
     (RESULT / name).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps(metrics, ensure_ascii=False, indent=2))
 print(json.dumps(validation, ensure_ascii=False, indent=2))
-fw.filter(F.col("obs_ts").isNull()).groupBy("flight_date").count().orderBy("flight_date").show()
-print("기상 최대 시각:", weather.agg(F.max("obs_ts")).first()[0])
-print("항공편 날짜 범위:", fw.agg(F.min("flight_date"), F.max("flight_date")).first())
