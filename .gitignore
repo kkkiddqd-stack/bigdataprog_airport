@@ -6,3 +6,4 @@ results/
 data/clean/
 data/curated/
 data/gold/
+*.duckdb

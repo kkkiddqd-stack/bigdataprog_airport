@@ -1,2 +1,5 @@
 requests>=2.31,<3
 pyspark==3.5.*
+tzdata
+duckdb==2.0.1
+pandas==3.1.2
