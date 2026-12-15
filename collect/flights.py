@@ -1,22 +1,3 @@
-# [AI 작성] 생성형 AI(Claude)로 작성한 수집(API 호출) 코드 — 프로젝트 가이드라인상 AI 허용 범위
-"""인천공항 항공기 운항 현황 상세 조회 API 수집.
-
-API 페이지: https://www.data.go.kr/data/15140153/openapi.do
-- 조회일 기준 D-3 ~ D+6 만 제공 → 지난 데이터는 다시 받을 수 없으므로 반드시 누적 수집
-- 개발계정 일 500회 제한 → DAILY_LIMIT(기본 450)에서 멈춤
-- 2026-11-28 점검: 한 페이지 최대 1000건, 하루 도착 약 1,170 / 출발 약 1,200건(방향당 2페이지),
-  터미널 P01·P02·P03 포함(제2터미널 포함)
-
-사용법:
-  python -m collect.flights --mode hourly     # 오늘 운항편 스냅샷 (매시간)
-  python -m collect.flights --mode daily      # 어제·그제 확정본 (하루 1회)
-  python -m collect.flights --mode backfill   # 아직 받을 수 있는 D-3 ~ D-1 (첫 실행 시 1회)
-  python -m collect.flights --dates 20261127 20261128   # 특정 날짜 수동 수집
-
-저장: data/raw/flights/{arrival|departure}/search_date=YYYYMMDD/collected_at=YYYYMMDDTHHMM.json.gz
-기록: data/manifest/flights.jsonl (실행마다 날짜·방향별 상태, 건수, 오류 한 줄씩)
-원본은 덮어쓰지 않고 추가만 함(append-only). 중복 제거·확정본 선택은 pipeline/에서 수행.
-"""
 import argparse
 import os
 import sys

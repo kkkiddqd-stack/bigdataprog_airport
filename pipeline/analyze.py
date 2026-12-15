@@ -6,7 +6,7 @@ os.environ["PYSPARK_PYTHON"] = sys.executable
 from pyspark.sql import SparkSession, functions as F, types as T
 from pyspark import StorageLevel
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path.cwd().resolve()
 RUN_ID = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
 RESULT = ROOT / "results" / RUN_ID
 RESULT.mkdir(parents=True, exist_ok=False)
@@ -34,7 +34,6 @@ q1_hour = done.groupBy("direction", "sched_hour").agg(
     F.count("*").alias("flights"),
     F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
     F.avg("delay_min").alias("avg_delay"),
-    F.percentile_approx("delay_min", 0.5).alias("median_delay"),
     F.max("delay_min").alias("max_delay")
 
 )
@@ -46,7 +45,6 @@ summary = done.groupby("direction").agg(
     F.count("*").alias("flights"),
     F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
     F.avg("delay_min").alias("avg_delay"),
-    F.percentile_approx("delay_min", 0.5).alias("median_delay"),
     F.max("delay_min").alias("max_delay")
 
 )
@@ -57,7 +55,6 @@ q2_prop = ta2.groupBy("pre_delayed").agg(
     F.count("*").alias("flights"),
     F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
     F.avg("delay_min").alias("avg_delay"),
-    F.percentile_approx("delay_min", 0.5).alias("median_delay"),
     F.max("delay_min").alias("max_delay")
 
 )
@@ -65,7 +62,7 @@ q2_turn = ta2.groupBy("turn_bin", "pre_delayed").agg(
     F.count("*").alias("flights"),
     F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
     F.avg("delay_min").alias("avg_delay"),
-    F.percentile_approx("delay_min", 0.5).alias("median_delay"),
+  
     F.max("delay_min").alias("max_delay")
 
 )
@@ -83,7 +80,6 @@ q1_band = done.groupBy("direction", "hour_band").agg(
     F.count("*").alias("flights"),
     F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
     F.avg("delay_min").alias("avg_delay"),
-    F.percentile_approx("delay_min", 0.5).alias("median_delay"),
     F.max("delay_min").alias("max_delay")
 
 )
@@ -111,7 +107,6 @@ q3 = done.groupBy("direction", "rain_p", "low_vis").agg(
     F.count("*").alias("flights"),
     F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
     F.avg("delay_min").alias("avg_delay"),
-    F.percentile_approx("delay_min", 0.5).alias("median_delay"),
     F.max("delay_min").alias("max_delay")
 
 )
@@ -119,7 +114,6 @@ q3_band = done.groupBy("direction", "hour_band", "rain_p").agg(
     F.count("*").alias("flights"),
     F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
     F.avg("delay_min").alias("avg_delay"),
-    F.percentile_approx("delay_min", 0.5).alias("median_delay"),
     F.max("delay_min").alias("max_delay")
 
 )
@@ -130,7 +124,6 @@ q4 = done.filter(F.col("flight_date") != "2026-12-05").groupBy("direction", "low
     F.count("*").alias("flights"),
     F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
     F.avg("delay_min").alias("avg_delay"),
-    F.percentile_approx("delay_min", 0.5).alias("median_delay"),
     F.max("delay_min").alias("max_delay"))
 q4.orderBy("direction", "low_vis", "freezing").show()
 
@@ -138,7 +131,6 @@ precip = done.groupBy("direction", "precip").agg(
     F.count("*").alias("flights"),
     F.avg(F.col("is_delayed").cast("int")).alias("delay_rate"),
     F.avg("delay_min").alias("avg_delay"),
-    F.percentile_approx("delay_min", 0.5).alias("median_delay"),
     F.max("delay_min").alias("max_delay"))
 precip.orderBy("direction", "precip").show()
 done.filter(F.col("precip")).agg(F.countDistinct("flight_date").alias("days"),
@@ -163,8 +155,7 @@ for name, df in tables.items():
 
 POLICY = {"version": "analyze_1", "target": "status == 완료", "delay_threshold_min": 15,
           "pre_delayed": "prev_delay_min >= 15","turn_bin": "<60 / 60~120 / >=120",
-          "hour_band": "0~5 / 6~11 / 12~16 / 17~21 / 22~23","weather": "strong_wind 제외, freezing 1일 사례",
-          "median": "percentile_approx","gold_check": "실수 집계값 재계산 차이 때문"}
+          "hour": "0~5 / 6~11 / 12~16 / 17~21 / 22~23","weather": "freezing은 사례가 적어 참고만 함","gold_check": "실수 집계값 재계산 차이 때문"}
 metrics = {"run_id": RUN_ID, "done": n_done, "pairs": n_pairs,"delayed_dep": share["delayed_dep"], "from": share["from"], "share": round(share["from"] / share["delayed_dep"], 4)}
 
 for name, obj in (("analysis_metrics.json", metrics), ("analysis_policy.json", POLICY),("analysis_validation.json", validation)):

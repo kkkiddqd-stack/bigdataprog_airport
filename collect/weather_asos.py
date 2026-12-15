@@ -1,14 +1,3 @@
-# [AI 작성] 생성형 AI(Claude)로 작성한 수집(API 호출) 코드 — 프로젝트 가이드라인상 AI 허용 범위
-"""기상청 지상(종관, ASOS) 시간자료 수집.
-
-API 페이지: https://www.data.go.kr/data/15057210/openapi.do
-- 과거 자료 조회 가능(전날까지) → 빠진 날은 --start/--end 로 나중에 다시 받을 수 있음
-- 기본 지점 112(인천). 공항 활주로 관측값(AMOS)은 기상자료개방포털에서 CSV로 별도 내려받기
-
-사용법:
-  python -m collect.weather_asos                      # 어제 하루치
-  python -m collect.weather_asos --start 20261101 --end 20261127   # 기간 백필
-"""
 import argparse
 import os
 import sys

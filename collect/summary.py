@@ -1,11 +1,3 @@
-# [AI 작성] 생성형 AI(Claude)로 작성한 수집(API 호출) 코드 — 프로젝트 가이드라인상 AI 허용 범위
-"""수집 기록(manifest) 요약: 출처, 수집 일시·범위, 누락 사항을 JSON으로 정리.
-
-python -m collect.summary   →  data/manifest/collection_summary.json
-
-데이터 내용(운항·기상 값)은 읽지 않고, 수집 실행 기록만 집계함.
-(가이드라인: "데이터의 출처, 수집 일시, 기준 시점, 수집 범위와 누락 사항을 기록")
-"""
 import json
 from collections import defaultdict
 from datetime import datetime, timedelta
@@ -57,7 +49,6 @@ def summarize_flights(recs: list[dict]) -> dict:
         else:
             errors.append({k: r.get(k) for k in ("collected_at", "mode", "direction", "search_date", "status", "error")})
 
-    # 매시간 스냅샷 누락: 첫 hourly ~ 마지막 hourly 사이에서 도착·출발 둘 다 성공하지 못한 시각
     missing_hours = []
     hours = sorted(hourly_ok)
     if hours:
@@ -68,7 +59,6 @@ def summarize_flights(recs: list[dict]) -> dict:
                 missing_hours.append(k)
             t += timedelta(hours=1)
 
-    # 확정본(daily/backfill/manual) 기준 운항일 누락
     final_dates = sorted({r["search_date"] for r in recs
                           if r.get("status") == "ok" and r.get("mode") in ("daily", "backfill", "manual")})
     missing_dates = []

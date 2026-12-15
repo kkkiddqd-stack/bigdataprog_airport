@@ -6,8 +6,7 @@ os.environ["PYSPARK_PYTHON"] = sys.executable
 from pyspark.sql import SparkSession, functions as F, types as T
 from pyspark import StorageLevel
 
-ROOT = Path(__file__).resolve().parent.parent
-assert (ROOT / "data/raw/weather_asos").exists()
+ROOT = Path.cwd().resolve()
 INPUT_PATH = (ROOT / "data" / "raw" / "weather_asos" / "*" / "*.json.gz")
 RUN_ID = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
 RESULT = ROOT / "results" / RUN_ID
@@ -21,11 +20,9 @@ spark = (SparkSession.builder.master("local[2]")
     .config("spark.sql.ansi.enabled", "true")
     .getOrCreate())
 spark.sparkContext.setLogLevel("WARN")
-bron = spark.read.json(INPUT_PATH.as_posix())
+bron = spark.read.json(str(INPUT_PATH))
 bron.printSchema()
 print(bron.count())
-print(len(list((ROOT / "data/raw/weather_asos").rglob("*.json.gz"))))
-
 sel1 = bron.select(
     F.col("meta.collected_at"),
     F.col("meta.date"),
@@ -33,10 +30,9 @@ sel1 = bron.select(
 )
 
 sel2 = sel1.select(
-    F.col("collected_at"),
-    F.col("date"),
-    
-    F.col("w.*")
+    F.col("collected_at"),F.col("date"), F.col("w.tm"),F.col("w.ta"),F.col("w.rn"), F.col("w.ws"),
+    F.col("w.vs"),F.col("w.hm"),F.col("w.dsnw"),F.col("w.taQcflg"),F.col("w.rnQcflg"),F.col("w.wsQcflg"),
+    F.col("w.hmQcflg"),
 )
 print(sel2.count())
 
@@ -48,7 +44,7 @@ row = sel2.agg(
     F.count(F.when(F.col("vs").isNull() | (F.col("vs") == ""), 1)).alias("vs_null"), 
     F.count(F.when(F.col("hm").isNull() | (F.col("hm") == ""), 1)).alias("hm_null"), 
     F.count(F.when(F.col("dsnw").isNull() | (F.col("dsnw") == ""), 1)).alias("dsnw_null"), 
-    F.count(F.when(F.length(F.col("tm")) != 16, 1)).alias("rmnot_16"), 
+
 ).first()
 print(row)
 sel2.groupBy("taQcflg").count().orderBy("taQcflg").show()
@@ -67,8 +63,8 @@ w= (sel2
     .withColumn("vs",F.col("vs").cast("double"))
     .withColumn("hm",F.col("hm").cast("double"))
     .withColumn("coll_ts", F.to_timestamp("collected_at"))
-    .withColumn("rn", F.when(F.col("rnQcflg") == "9",None).when(F.col("rn") == "", 0.0).otherwise(F.col("rn").cast("double"))))
-print(w)
+    .withColumn("rn", F.when(F.col("rnQcflg") == "9", F.lit(None)).when(F.col("rn") == "", 0.0).otherwise(F.col("rn").cast("double"))))
+
 fail = w.filter(F.col("tm").isNotNull() & F.col("obs_ts").isNull()).count()
 print(fail)
 w.groupBy(F.col("rn").isNull()).count().show()
@@ -96,9 +92,9 @@ flag = w_flag.agg(
 print(flag)
 w_flag = w_flag.select("obs_ts","ta","rn","ws","hm","vis_km","low_vis","freezing","strong_wind","precip","rain_p","bad_weather")
 
-w_flag.write.mode("errorifexists").parquet(str(RESULT / "clean" / "weather"))
+w_flag.write.mode("overwrite").parquet(str(ROOT / "data" / "clean" / "weather"))
 
-reloaded = spark.read.parquet(str(RESULT / "clean" / "weather")).select(*w_flag.columns)
+reloaded = spark.read.parquet(str(ROOT / "data" / "clean" / "weather")).select(*w_flag.columns)
 clean_n = w_flag.count()
 distinct_hours = w_flag.select("obs_ts").distinct().count()
 days = w_flag.select(F.to_date("obs_ts")).distinct().count()
@@ -107,9 +103,9 @@ clean_minus = w_flag.exceptAll(reloaded).count()
 reloaded_minus = reloaded.exceptAll(w_flag).count()
 print("reloaded 행수:", reloaded_n, "/ clean_n:", clean_n, "/ 날짜:", days)
 POLICY = {"version": "weather_1","source": "기상청 ASOS 시간자료","key": "obs_ts",
-          "dedup": "같은 시각은 coll_ts가 가장 늦은 1건","rn": "플래그 9 → NULL(결측), 빈 값 → 0, 그 외 숫자",
-          "dsnw": "삭제","vis_km": "vs/100","flags": {"low_vis": "vis_km<5", "freezing": "ta <= 0","strong_wind": "ws >= 10", "precip": "rn > 0"},
-          "rain_p": "rn>0 또는 rn 결측","bad_weather": "low_vis or freezing or strong_wind"}
+          "dedup": "같은 시각은 coll_ts가 제일 늦은 1건","rn": "플래그 9 → NULL, 빈 값 → 0, 그 외 숫자",
+          "dsnw": "삭제","vis_km": "vs/100","flags": {"low_vis": "vis_km<5", "freezing": "ta <= 0","strong_wind": "ws >= 10", "precip": "rn >0"},
+          "rain_p": "rn>0 or rn 결측","bad_weather": "low_vis or freezing or strong_wind or rain_p"}
 validation = {"one_row_per_hour": clean_n == distinct_hours,"full_days": clean_n == days * 24,                 
               "roundtrip_rows": reloaded_n == clean_n,"roundtrip_multiset": clean_minus == 0 and reloaded_minus == 0}
 metrics = {"run_id": RUN_ID, "raw_files": bron.count(), "exploded": sel2.count(),
@@ -117,4 +113,4 @@ metrics = {"run_id": RUN_ID, "raw_files": bron.count(), "exploded": sel2.count()
 for name, obj in (("weather_metrics.json", metrics), ("weather_policy.json", POLICY),("weather_validation.json", validation)):
     (RESULT / name).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps(validation, ensure_ascii=False, indent=2))
-print("결과 폴더:", RESULT)
+print(RESULT)

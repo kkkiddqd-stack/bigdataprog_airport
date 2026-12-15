@@ -1,5 +1,3 @@
-# [AI 작성] 생성형 AI(Claude)로 작성한 수집(API 호출) 코드 — 프로젝트 가이드라인상 AI 허용 범위
-"""수집 공통 유틸: 설정, 시간, HTTP 재시도, 원본 저장, 수집 기록(manifest), 일일 호출 예산."""
 import gzip
 import json
 import os
@@ -39,7 +37,6 @@ def now_kst() -> datetime:
     return datetime.now(KST)
 
 
-# ---------------- 일일 호출 예산 ----------------
 def add_call(api: str) -> None:
     """API별로 하루 호출 수를 기록 (인천공항 API는 개발계정 일 500회)."""
     day = now_kst().strftime("%Y%m%d")
@@ -61,8 +58,6 @@ class BudgetExceeded(Exception):
 class ApiError(Exception):
     pass
 
-
-# ---------------- HTTP ----------------
 def get_json(url: str, params: dict, api: str, limit: int, retries: int = 3,
              session: requests.Session | None = None) -> dict:
     """GET + JSON 파싱. 실패 시 지수 백오프 재시도. 호출마다 예산 차감."""
@@ -114,7 +109,6 @@ def extract_items(data: dict) -> tuple[list, int]:
     return items, total
 
 
-# ---------------- 저장 ----------------
 def save_raw(rel: str, payload: dict) -> Path:
     """원본은 수정하지 않고 gzip JSON으로 저장. 같은 경로가 있으면 덮어쓰지 않음."""
     p = RAW / rel

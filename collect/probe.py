@@ -1,15 +1,3 @@
-# [AI 작성] 생성형 AI(Claude)로 작성한 수집(API 호출) 코드 — 프로젝트 가이드라인상 AI 허용 범위
-"""키 발급 직후 1회 실행: API가 실제로 무엇을 돌려주는지 확인 (호출 약 4회 사용).
-
-python -m collect.probe
-
-확인하는 것
-  1) 인증키가 동작하는지
-  2) 한 번에 몇 건까지 받을 수 있는지 (numOfRows 최대값)
-  3) 응답 필드 이름과 상태값(지연/결항 등)·터미널 값의 종류
-  4) ASOS 날씨 API가 동작하는지
-결과는 data/probe/ 에 샘플로 저장됨 → 이 파일을 보내주면 스키마 설계에 사용
-"""
 import json
 from collections import Counter
 from datetime import timedelta

@@ -3,3 +3,5 @@ pyspark==3.5.*
 tzdata
 duckdb==2.0.1
 pandas==3.1.2
+streamlit==1.68.0
+altair==6.4.0
